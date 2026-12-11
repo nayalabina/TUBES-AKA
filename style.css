@@ -1,0 +1,86 @@
+:root {
+  --ink: #111827;
+  --mut: #6b7280;
+  --line: #e5e7eb;
+  --acc: #2563eb;
+  --warn: #ea580c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+header, main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+header { padding-top: 32px; padding-bottom: 8px; }
+h1 { margin: 0; font-size: 26px; font-weight: 700; }
+header p { margin: 4px 0 12px; color: var(--mut); }
+
+main { display: grid; gap: 16px; padding-bottom: 48px; }
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+}
+.card h2 { margin: 0 0 14px; font-size: 16px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+label { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 600; }
+label.inline { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-weight: 500; }
+
+input, select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+input:focus, select:focus { outline: 2px solid var(--acc); outline-offset: 1px; }
+input.auto { width: auto; }
+
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+
+button {
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--acc);
+  color: #fff;
+  font: 600 14px system-ui, sans-serif;
+  cursor: pointer;
+}
+button.alt { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+
+.note { color: var(--mut); font-size: 13px; }
+
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 9px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--mut); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.bad { color: var(--warn); font-weight: 600; }
+
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }
+.cv { position: relative; height: 300px; }
+
+@media (max-width: 480px) {
+  .charts { grid-template-columns: 1fr; }
+}
+
+#kesimpulan { margin: 12px 0 0; }
+.card p.note { margin: 12px 0 0; word-break: break-word; }
+#ttrace { margin-top: 12px; }

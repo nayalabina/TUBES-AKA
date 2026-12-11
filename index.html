@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GCD Euclidean: Iteratif vs Rekursif</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>GCD Euclidean: Iteratif vs Rekursif</h1>
+    <p>Perbandingan running time dan jumlah langkah pada data pengiriman (Amazon Delivery Dataset).</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Pengaturan</h2>
+      <div class="grid">
+        <div>
+          <label for="algo">Algoritma</label>
+          <select id="algo">
+            <option value="both">Keduanya (bandingkan)</option>
+            <option value="iter">Iteratif</option>
+            <option value="rec">Rekursif</option>
+          </select>
+        </div>
+        <div>
+          <label for="mode">Jenis input</label>
+          <select id="mode">
+            <option value="data">Pasangan data dataset</option>
+            <option value="digit">Bilangan besar (jumlah digit)</option>
+          </select>
+        </div>
+        <div id="scBox" hidden>
+          <label for="sc">Skenario</label>
+          <select id="sc">
+            <option value="average">Average (acak)</option>
+            <option value="best">Best (kelipatan)</option>
+            <option value="worst">Worst (Fibonacci)</option>
+            <option value="all">Semua skenario sekaligus</option>
+          </select>
+        </div>
+        <div>
+          <label for="sizes" id="sizesLbl">Ukuran input (jumlah pasangan, maks 5.000.000, pisahkan koma)</label>
+          <input id="sizes" value="1,10,100,500,1000,2500,5000,7500,10000">
+        </div>
+      </div>
+
+      <div class="row" id="csvBox">
+        <label for="csv" class="inline">Dataset (CSV Kaggle):</label>
+        <input type="file" id="csv" accept=".csv" class="auto">
+        <span class="note" id="info"></span>
+      </div>
+
+      <div class="row">
+        <button id="run">Jalankan</button>
+        <button id="exp" class="alt" disabled>Unduh tabel CSV</button>
+        <label class="inline"><input type="checkbox" id="log" class="auto"> Skala log (kedua sumbu)</label>
+        <span class="note" id="status"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Uji kebenaran hasil</h2>
+      <p class="note" style="margin:0 0 12px">Membandingkan hasil iteratif, rekursif, dan pembanding independen pada seluruh pasangan data, bilangan besar, dan kasus tepi.</p>
+      <button id="uji">Jalankan uji kebenaran</button>
+      <p id="hasilUji" class="note" style="white-space:pre-line"></p>
+    </section>
+
+    <section class="card">
+      <h2>Tabel perbandingan running time</h2>
+      <div class="scroll">
+        <table id="tbl">
+          <thead>
+            <tr>
+              <th id="thN">Ukuran</th>
+              <th id="thSc" hidden>Skenario</th>
+              <th>Iteratif (ms)</th>
+              <th>Rekursif (ms)</th>
+              <th>Rasio rek/iter</th>
+              <th>Langkah</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="7" class="note">Belum ada hasil. Tekan Jalankan.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="kesimpulan" class="note"></p>
+    </section>
+
+    <section class="card">
+      <h2>Grafik</h2>
+      <div class="charts">
+        <div class="cv"><canvas id="cTime"></canvas></div>
+        <div class="cv"><canvas id="cSteps"></canvas></div>
+      </div>
+      <div class="row">
+        <button class="alt" data-png="cTime">Unduh grafik waktu (PNG)</button>
+        <button class="alt" data-png="cSteps">Unduh grafik langkah (PNG)</button>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Studi kasus: interval pengiriman antar rute (FPB dan KPK)</h2>
+      <div class="grid">
+        <div>
+          <label for="groupBy">Rute = kelompok data berdasarkan</label>
+          <select id="groupBy">
+            <option value="Area">Area</option>
+            <option value="Traffic">Traffic</option>
+            <option value="Vehicle">Vehicle</option>
+            <option value="Category">Category</option>
+            <option value="AreaTraffic">Area × Traffic</option>
+          </select>
+        </div>
+        <div>
+          <label for="minData">Minimal data per rute</label>
+          <input id="minData" type="number" min="1" value="100">
+        </div>
+      </div>
+      <div class="row"><button id="hitungData">Hitung dari dataset</button></div>
+      <div class="scroll">
+        <table id="tblRute" style="margin-top:12px">
+          <thead><tr><th>Rute</th><th>Jumlah data</th><th>Median interval (menit)</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p id="hasilData" class="note" style="white-space:pre-line"></p>
+      <label for="intervals" style="margin-top:18px">Atau isi interval rute manual (menit, pisahkan koma; terisi otomatis setelah hitung dari dataset)</label>
+      <input id="intervals" value="120,165,90">
+      <div class="row"><button id="kasus">Hitung</button></div>
+      <p id="hasilKasus" class="note"></p>
+    </section>
+
+    <section class="card">
+      <h2>Langkah-langkah algoritma Euclid</h2>
+      <div class="grid">
+        <div><label for="ta">Bilangan a</label><input id="ta" type="text" inputmode="numeric" value="165"></div>
+        <div><label for="tb">Bilangan b</label><input id="tb" type="text" inputmode="numeric" value="120"></div>
+      </div>
+      <div class="row"><button id="trace">Tampilkan langkah</button></div>
+      <div class="scroll">
+        <table id="ttrace"><thead><tr><th>Langkah</th><th>a</th><th>b</th><th>a mod b</th></tr></thead><tbody></tbody></table>
+      </div>
+      <p id="hasilTrace" class="note"></p>
+    </section>
+
+    <section class="card">
+      <h2>Lingkungan uji</h2>
+      <p id="env" class="note" style="margin:0"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
