@@ -1,0 +1,4 @@
+skenario,digit,langkah_kedalaman,iteratif_ms,rekursif_ms,status_rekursif
+worst,1000,4781,0.565625,0.600000,OK
+worst,2500,11959,8.700000,8.850000,OK
+worst,5000,23921,47.500000,,Stack overflow
