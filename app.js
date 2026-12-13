@@ -61,13 +61,13 @@ function makePair(sc, d) {
   }
   return worstPair(d);
 }
-function fibPairFast(k) {          // [F(k), F(k+1)] dengan fast doubling
+function fibPairFast(k) {         
   if (k === 0) return [0n, 1n];
   const [a, b] = fibPairFast(k >> 1);
   const c = a * (2n * b - a), e = a * a + b * b;
   return k & 1 ? [e, c + e] : [c, e];
 }
-function worstPair(d) {            // Fibonacci berurutan; F(k) tepat d digit
+function worstPair(d) {            
   if (d < 2) return [2n, 1n];
   let k = Math.max(2, Math.floor((d - 1 + 0.349485) / 0.2089876));
   const len = x => x.toString().length;
@@ -80,7 +80,7 @@ function worstPair(d) {            // Fibonacci berurutan; F(k) tepat d digit
 
 /* ---------- Pengukuran ---------- */
 const sleep = () => new Promise(r => setTimeout(r, 0));
-function timeIt(run) {            // median ms per eksekusi dari 5 percobaan
+function timeIt(run) {            
   run(1);
   let reps = 1, el;
   for (;;) {
